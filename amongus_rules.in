@@ -1,0 +1,41 @@
+formulas(assumptions).
+
+Player(alice). Player(bob). Player(charlie). Player(dave).
+Room(electrical). Room(navigation). Room(shields). Room(security).
+
+all x (Player(x) -> -Room(x)).
+all x (Room(x) -> -Player(x)).
+
+alice != bob. alice != charlie. alice != dave.
+bob != charlie. bob != dave.
+charlie != dave.
+
+electrical != navigation. electrical != shields. electrical != security.
+navigation != shields. navigation != security.
+shields != security.
+
+alice != electrical. alice != navigation. alice != shields. alice != security.
+bob != electrical. bob != navigation. bob != shields. bob != security.
+charlie != electrical. charlie != navigation. charlie != shields. charlie != security.
+dave != electrical. dave != navigation. dave != shields. dave != security.
+
+all x (Player(x) -> (Crewmate(x) | Impostor(x))).
+all x (Crewmate(x) -> -Impostor(x)).
+all x (Impostor(x) -> -Crewmate(x)).
+
+exists x (Player(x) & Impostor(x)).
+all x all y ((Impostor(x) & Impostor(y)) -> x = y).
+
+all x all r (InRoom(x,r) -> (Player(x) & Room(r))).
+
+all x all r1 all r2 ((InRoom(x,r1) & InRoom(x,r2)) -> r1 = r2).
+
+all x (Player(x) -> exists r (Room(r) & InRoom(x,r))).
+
+all x all s ((Crewmate(x) & Says(x,s)) -> True(s)).
+all x all s ((Impostor(x) & Says(x,s)) -> -True(s)).
+
+all x all r (True(inroom(x,r)) -> InRoom(x,r)).
+all x all r (InRoom(x,r) -> True(inroom(x,r))).
+
+all x all r (-True(inroom(x,r)) -> -InRoom(x,r)).

@@ -1,0 +1,10 @@
+% AUTO-GENERATED TESTIMONIES
+
+Says(alice,inroom(alice,navigation)).
+Says(alice,inroom(bob,security)).
+Says(bob,inroom(bob,shields)).
+Says(bob,inroom(alice,electrical)).
+Says(charlie,inroom(charlie,navigation)).
+Says(charlie,inroom(alice,navigation)).
+Says(dave,inroom(dave,security)).
+Says(dave,inroom(bob,security)).
